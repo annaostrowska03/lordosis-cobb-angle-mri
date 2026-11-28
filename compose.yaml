@@ -1,0 +1,21 @@
+services:
+  notebook:
+    build: .
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:${JUPYTER_PORT:-8888}"
+    volumes:
+      - type: bind
+        source: ${PROJECT_DIR:-.}
+        target: /workspace
+        bind:
+          create_host_path: false
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        python scripts/download_dataset.py
+        exec python -m jupyterlab --ip=0.0.0.0 --port=${JUPYTER_PORT:-8888} --no-browser \
+          --ServerApp.root_dir=/workspace/notebooks \
+          --ServerApp.custom_display_url=http://127.0.0.1:${JUPYTER_PORT:-8888}

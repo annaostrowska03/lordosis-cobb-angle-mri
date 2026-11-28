@@ -1,0 +1,8 @@
+/data/
+/.venv/
+/.codex/
+/.devcontainer/
+.ipynb_checkpoints/
+/.venv-windows/
+/.env
+/__pycache__/
